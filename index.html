@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Форма "Связаться с нами"</title>
+<style>
+  
+  body {
+    font-family: 'Arial', sans-serif;
+    background-color: #1a1a2e; 
+    color: #fff;
+    margin: 0;
+    padding: 20px;
+  }
+
+  h2 {
+    text-align: center;
+    color: #b388eb; 
+  }
+
+  
+  form {
+    max-width: 500px;
+    margin: 0 auto;
+    background-color: #2e2e3e; 
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(179, 136, 235, 0.5);
+  }
+
+  
+  legend {
+    font-size: 1.2em;
+    color: #d8baff; 
+    margin-bottom: 10px;
+  }
+
+  
+  label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #e0b0ff; 
+  }
+
+  input[type="email"],
+  input[type="tel"],
+  input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+    background-color: #4b3f72; 
+    color: #fff;
+    font-size: 1em;
+    transition: background-color 0.3s, box-shadow 0.3s;
+  }
+
+  input[type="email"]:focus,
+  input[type="tel"]:focus,
+  input[type="file"]:focus {
+    outline: none;
+    background-color: #6a4c93; 
+    box-shadow: inset 0 0 5px #b388eb; 
+  }
+
+  
+button {
+    margin-top:20px;
+    padding:12px 20px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:1em;
+    transition:.3s all ease;
+}
+
+button[type="button"] {
+   background-color:#b388eb; 
+   color:#fff;
+}
+
+button[type="button"]:hover {
+   background-color:#9b59b6; 
+}
+
+button[type="submit"] {
+   background-color:#8e44ad; 
+   color:#fff;
+}
+
+button[type="submit"]:hover {
+   background-color:#732d91; 
+}
+
+
+#fileError {
+   display:inline-block;
+   margin-top:10px;
+}
+
+
+</style>
+</head>
+<body>
+
+<h2>Связаться с нами</h2>
+
+<form action="/submit" method="post" enctype="multipart/form-data" id="contactForm">
+  
+<fieldset>
+<legend>Шаг 1: Электронная почта</legend>
+<label for="email">Email:</label>
+<input type="email" id="email" name="email" required
+       placeholder="example@12345.com"
+       pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$"
+       title="Введите корректный email адрес">
+<button type="button" onclick="nextStep(2)">Далее</button>
+</fieldset>
+
+<fieldset style="display:none;">
+<legend>Шаг 2: Телефон</legend>
+<label for="phone">Телефон (+7):</label>
+<input type="tel" id="phone" name="phone" required
+       pattern="\+7\d{10}"
+       placeholder="+7XXXXXXXXXX"
+       title="Введите номер телефона в формате +7XXXXXXXXXX">
+<button type="button" onclick="prevStep(1)">Назад</button>
+<button type="button" onclick="nextStep(3)">Далее</button>
+</fieldset>
+
+<fieldset style="display:none;">
+<legend>Шаг 3: Загрузка файла</legend>
+<label for="file">Загрузить JPEG файл:</label>
+<input type="file" id="file" name="file" accept=".jpeg,.jpg" required onchange="validateFile()">
+<br><span id='fileError'></span><br>
+<button type='button' onclick='prevStep(2)'>Назад</button>
+<button type='submit'>Отправить</button>
+</fieldset>
+
+</form>
+
+<script>
+
+function nextStep(stepNumber) {
+const fieldsets = document.querySelectorAll('form fieldset');
+fieldsets.forEach((fs, index) => {
+fs.style.display = (index +1) === stepNumber ? 'block' : 'none';
+});
+}
+function prevStep(stepNumber) {
+const fieldsets = document.querySelectorAll('form fieldset');
+fieldsets.forEach((fs, index) => {
+fs.style.display = (index +1) === stepNumber ? 'block' : 'none';
+});
+}
+
+function validateFile() {
+const fileInput = document.getElementById('file');
+const errorSpan = document.getElementById('fileError');
+errorSpan.textContent = '';
+
+if (fileInput.files.length >0) {
+const file = fileInput.files[0];
+const allowedTypes = ['image/jpeg', 'image/jpg'];
+if (!allowedTypes.includes(file.type)) {
+errorSpan.textContent='Допустимы только файлы JPEG.';
+fileInput.value=''; 
+}
+}
+}
+
+
+document.getElementById('contactForm').addEventListener('submit', function(e){
+const errorText=document.getElementById('fileError').textContent.trim();
+if(errorText !== ''){
+e.preventDefault();
+alert('Пожалуйста, исправьте ошибки перед отправкой.');
+}
+});
+</script>
+
+</body>
